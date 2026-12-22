@@ -1,0 +1,9 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+# The issuer's keys and DIDComm records (Askar)
+data/
+.env
+.env.local
+.DS_Store

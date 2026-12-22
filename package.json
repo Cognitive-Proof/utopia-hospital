@@ -1,0 +1,47 @@
+{
+  "name": "utopia-hospital",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Utopia Hospital: signs patients in with Utopia ID, finds that they are human, and issues the result as a W3C credential over DIDComm v2",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db": "docker compose up -d mongo",
+    "dev": "tsx --env-file-if-exists=.env server.ts",
+    "dev:fakes": "FAKES=login,verifier,wallet tsx --env-file-if-exists=.env server.ts",
+    "build": "next build",
+    "start": "NODE_ENV=production tsx server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@digitalbazaar/credentials-context": "^3.2.0",
+    "@utopia/didcomm-kit": "file:../utopia-didcomm-kit",
+    "@zazuko/env": "^3.0.6",
+    "better-auth": "1.7.31",
+    "express": "5.3.0",
+    "jsonld": "^9.0.0",
+    "mongodb": "7.10.1",
+    "n3": "^2.13.12",
+    "next": "16.5.3",
+    "qrcode": "1.5.4",
+    "rdf-validate-shacl": "^0.7.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "reflect-metadata": "0.2.2",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/n3": "^1.26.6",
+    "@types/node": "^22.19.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "jose": "^6.3.1",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12"
+  }
+}
