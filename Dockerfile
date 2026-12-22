@@ -10,7 +10,6 @@ RUN npm ci --ignore-scripts
 COPY --from=kit tsconfig.json tsconfig.build.json ./
 COPY --from=kit src ./src
 COPY --from=kit bin ./bin
-COPY --from=kit contexts ./contexts
 RUN npm run build
 
 WORKDIR /app
