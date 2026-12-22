@@ -100,6 +100,7 @@ describe.skipIf(missing.length)('with the real kit, verifier and registry', () =
   afterAll(async () => {
     await store?.agent.shutdown()
     await store?.server.close()
+    await hospital?.db.client.db(`${dbName}-store`).dropDatabase()
   })
 
   test('order to wallet; the verifier accepts the result, and refuses it once staff revoke it', async () => {
