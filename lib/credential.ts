@@ -24,6 +24,7 @@ export const LAB_RESULT = {
   presentationShape: `${HOSPITAL}/shapes/LabResult/v1-presentation.ttl`,
 } as const
 export const CITIZEN_CARD_TYPE = 'https://citizens.utopia-world.dev/credentials/CitizenCard/v1'
+const CITIZEN_CARD_CONTEXT = 'https://citizens.utopia-world.dev/contexts/CitizenCard/v1.jsonld'
 
 const VC_V2 = 'https://www.w3.org/ns/credentials/v2'
 const LIFETIME_DAYS = 90
@@ -31,6 +32,11 @@ const VOCAB_DIR = path.resolve(process.cwd(), 'vocab')
 export const vocabFile = (name: string) => path.join(VOCAB_DIR, name)
 
 export const CONTEXT = JSON.parse(readFileSync(vocabFile('LabResult-v1.jsonld'), 'utf8')) as Json
+/** Everything the DIDComm side has to read: our credential, and the Citizenship Office's card (its published file, unchanged). */
+export const WALLET_CONTEXTS: Record<string, unknown> = {
+  [LAB_RESULT.context]: CONTEXT,
+  [CITIZEN_CARD_CONTEXT]: JSON.parse(readFileSync(vocabFile('pinned/CitizenCard-v1.jsonld'), 'utf8')),
+}
 const CONTEXTS: Record<string, unknown> = { [LAB_RESULT.context]: CONTEXT, [VC_V2]: credentialsContexts.get('v2').context }
 
 // Whole seconds, as the shapes and every date library agree on

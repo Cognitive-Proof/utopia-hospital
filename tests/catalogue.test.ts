@@ -63,3 +63,9 @@ test('the presentation shape accepts a few fields, but still checks them', async
   credential.credentialSubject.finding = 'Lizard'
   expect(await shapeProblems(credential, 'presentation')).not.toEqual([])
 })
+
+test('the pinned Citizen Card context is the one the Citizenship Office publishes', async () => {
+  const { existsSync, readFileSync } = await import('node:fs')
+  const theirs = '../utopia-citizenship/vocab/CitizenCard-v1.jsonld'
+  if (existsSync(theirs)) expect(readFileSync('vocab/pinned/CitizenCard-v1.jsonld', 'utf8')).toBe(readFileSync(theirs, 'utf8'))
+})

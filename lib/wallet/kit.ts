@@ -2,7 +2,7 @@
 // serves /didcomm and /.well-known/did.json, and keeps every exchange in MongoDB.
 import { createAgent, createStatusList } from '@utopia/didcomm-kit'
 
-import { CONTEXT, LAB_RESULT, shapeProblems } from '../credential'
+import { shapeProblems, WALLET_CONTEXTS } from '../credential'
 import { issuerKeyPem } from '../issuer-key'
 import type { Json, OpenWallet } from './types'
 
@@ -16,7 +16,7 @@ export const openKitWallet: OpenWallet = async ({ app, db, config, handlers }) =
     db,
     walletKey: config.walletKey,
     label: 'Utopia Hospital',
-    contexts: { [LAB_RESULT.context]: CONTEXT },
+    contexts: WALLET_CONTEXTS,
     issuer: { privateKeyPem: issuerKeyPem(config), certificatesPem: config.issuerCertsPem, did: config.issuerDid },
     // The last look, at exactly what is about to be signed
     async checkCredential(credential) {

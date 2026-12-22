@@ -101,7 +101,10 @@ export function createOrders(deps: { db: Db; verifier: Verifier; domain: string;
 
   async function onCard(result: CardResult) {
     if ('declined' in result) return settle(result.id, 'declined', 'card_declined')
-    if ('failed' in result) return settle(result.id, 'failed', 'wallet_failed')
+    if ('failed' in result) {
+      log(`card request ${result.id}: ${result.failed}`)
+      return settle(result.id, 'failed', 'wallet_failed')
+    }
 
     // Take the answer: only one caller can, so a presentation is used once
     const now = new Date()
@@ -142,6 +145,9 @@ export function createOrders(deps: { db: Db; verifier: Verifier; domain: string;
       card?.credentialType !== CITIZEN_CARD_TYPE ||
       typeof card.disclosed?.citizen_number !== 'string'
     ) {
+      // Codes only: a message could quote the card
+      const codes = Array.isArray(report?.errors) ? report.errors.map((e) => (e as { code?: unknown } | null)?.code ?? 'no code') : []
+      log(`card request ${result.id}: refused (${codes.join(', ') || 'not one verified Citizen Card of this holder'})`)
       return settle(result.id, 'refused', 'card_not_verified')
     }
     if (card.disclosed.citizen_number !== expected) return settle(result.id, 'refused', 'card_of_someone_else')

@@ -48,7 +48,7 @@ export const openFakeWallet: OpenWallet = async ({ app, db, config, handlers }) 
     async offerResult({ credential, holder }) {
       const id = randomUUID()
       await exchanges.insertOne({ _id: id, kind: 'offer', credential, holder })
-      setTimeout(() => void handlers.onOffer({ id, state: 'issued' }), 1500)
+      setTimeout(() => void handlers.onOffer({ id, state: 'issued' }), Math.min(1500, config.resultDelaySeconds * 1000))
       return { id }
     },
     status: {
