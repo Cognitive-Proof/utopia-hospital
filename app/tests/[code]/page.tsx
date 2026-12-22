@@ -21,7 +21,7 @@ export default async function TestPage({ params }: Props) {
       <p className="notice">{DISCLAIMER}</p>
       <h2>Survivable extremes</h2>
       <Range test={test} />
-      <p>These are single, desperate cases that ended well, most of them in intensive care. This is not a normal or a safe range.</p>
+      <p>Each end is one documented case that ended well, most of them in hospital. This is not a normal or a safe range.</p>
       <div className="actions">
         <OrderButton code={test.code} name={test.name} />
       </div>

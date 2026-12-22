@@ -63,8 +63,9 @@ p { margin: 0 0 1em; }
 .progress { height: 10px; border: 1px solid var(--scrub); background: #fff; margin: 24px 0; }
 .progress > div { height: 100%; background: var(--scrub); transition: width .5s linear; }
 
-.collect { display: grid; grid-template-columns: 260px 1fr; gap: 28px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
-.collect img { width: 260px; height: 260px; display: block; }
+.collect { display: grid; grid-template-columns: 400px 1fr; gap: 24px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+/* A DIDComm invitation is some 1,300 characters: the modules must stay big enough for a camera */
+.collect img { width: 100%; max-width: 400px; height: auto; display: block; image-rendering: pixelated; }
 .link { display: block; word-break: break-all; font: .8rem/1.4 ui-monospace, Menlo, monospace; max-height: 6em; overflow: auto; }
 
 .results { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }

@@ -33,7 +33,9 @@ npm test
 ```
 
 `tests/real.test.ts` goes from order to wallet with the real DIDComm kit, its headless wallet, the real verifying service
-and the real health registry, from the folders next to this one. It is skipped, with a warning, when they are missing.
+and the real health registry, from the folders next to this one. `tests/utopia-id.test.ts` also signs in with the real Utopia ID, which has to be built first (`npx next build` in
+`../utopia-id`, or in a copy named by `UTOPIA_ID_DIR`). Both are skipped, with a warning, when something is missing. The
+Citizenship Office in them is a stand-in made with the same kit, issuing in the real one's context.
 
 ### The fakes
 

@@ -41,6 +41,8 @@ export function createAuth(config: Config, db: Db) {
     // No client: Firestore's MongoDB compatibility, and a standalone MongoDB, have no transactions
     database: mongodbAdapter(db),
     emailAndPassword: { enabled: false },
+    // Browsers share localhost's cookies between ports, and the other Utopia apps use Better Auth too
+    advanced: { cookiePrefix: 'utopia-hospital' },
     user: { additionalFields: { citizenNumber: { type: 'string', required: true, input: true } } },
     disabledPaths: ['/update-user'],
     account: { accountLinking: { enabled: false } },

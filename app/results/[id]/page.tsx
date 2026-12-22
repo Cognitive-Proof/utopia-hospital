@@ -125,7 +125,7 @@ function Collect({ order, accept }: { order: OrderView; accept: (o: OrderView) =
   const invitation = order.delivery?.invitationUrl ?? undefined
   useEffect(() => {
     setQr(undefined)
-    if (invitation) QRCode.toDataURL(invitation, { width: 520, margin: 1, errorCorrectionLevel: 'L' }).then(setQr, () => undefined)
+    if (invitation) QRCode.toDataURL(invitation, { scale: 8, margin: 4, errorCorrectionLevel: 'L' }).then(setQr, () => undefined)
   }, [invitation])
 
   async function start() {
