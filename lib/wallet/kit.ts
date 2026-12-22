@@ -1,6 +1,6 @@
-// The real wallet connection: the shared DIDComm kit (utopia-didcomm-kit), which also holds the issuer's key, signs,
+// The real wallet connection: the shared DIDComm kit (@cognitive-proof/didcomm-kit), which also holds the issuer's key, signs,
 // serves /didcomm and /.well-known/did.json, and keeps every exchange in MongoDB.
-import { createAgent, createStatusList } from '@utopia/didcomm-kit'
+import { createAgent, createStatusList } from '@cognitive-proof/didcomm-kit'
 
 import { shapeProblems, WALLET_CONTEXTS } from '../credential'
 import { issuerKeyPem } from '../issuer-key'
@@ -15,6 +15,8 @@ export const openKitWallet: OpenWallet = async ({ app, db, config, handlers }) =
     publicUrl: config.publicUrl,
     db,
     walletKey: config.walletKey,
+    // Until the wallets in use know the names of didcomm-kit 0.2
+    formatNames: 'utopia',
     label: 'Utopia Hospital',
     contexts: WALLET_CONTEXTS,
     issuer: { privateKeyPem: issuerKeyPem(config), certificatesPem: config.issuerCertsPem, did: config.issuerDid },

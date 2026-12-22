@@ -1,7 +1,7 @@
 // The whole way, order to wallet, with the REAL DIDComm kit and headless wallet, the REAL verifying service over HTTP
 // and the REAL health registry. Only the login is fake here, and the Citizenship Office a stand-in (see world.ts).
 // Skipped, loudly, when the sibling repositories aren't there.
-import type { Wallet } from '@utopia/didcomm-kit/wallet'
+import type { Wallet } from '@cognitive-proof/didcomm-test-wallet'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
 import { LAB_RESULT, WALLET_CONTEXTS } from '../lib/credential'
@@ -66,7 +66,7 @@ describe.skipIf(missing.length)('with the real kit, verifier and registry', () =
   const presented = new Map<string, any>()
   let store: Awaited<ReturnType<typeof openStore>> | undefined
   async function openStore() {
-    const { createAgent } = await import('@utopia/didcomm-kit')
+    const { createAgent } = await import('@cognitive-proof/didcomm-kit')
     const express = (await import('express')).default
     const { listen } = await import('./helpers')
     const app = express()

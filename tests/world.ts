@@ -10,8 +10,8 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { createAgent, createStatusList } from '@utopia/didcomm-kit'
-import { createWallet, type Wallet, type WalletOptions } from '@utopia/didcomm-kit/wallet'
+import { createAgent, createStatusList } from '@cognitive-proof/didcomm-kit'
+import { createWallet, type Wallet, type WalletOptions } from '@cognitive-proof/didcomm-test-wallet'
 import express from 'express'
 import { MongoClient } from 'mongodb'
 

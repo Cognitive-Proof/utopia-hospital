@@ -17,8 +17,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@cognitive-proof/didcomm-kit": "0.2.0",
     "@digitalbazaar/credentials-context": "^3.2.0",
-    "@utopia/didcomm-kit": "file:../utopia-didcomm-kit",
     "@zazuko/env": "^3.0.6",
     "better-auth": "1.7.31",
     "express": "5.3.0",
@@ -34,6 +34,7 @@
     "tsx": "^4.20.0"
   },
   "devDependencies": {
+    "@cognitive-proof/didcomm-test-wallet": "0.2.0",
     "@types/express": "^5.0.0",
     "@types/n3": "^1.26.6",
     "@types/node": "^22.19.0",
