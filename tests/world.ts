@@ -7,7 +7,6 @@
 import { type ChildProcess, spawn } from 'node:child_process'
 import { createHash, webcrypto } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
@@ -17,7 +16,7 @@ import express from 'express'
 import { MongoClient } from 'mongodb'
 
 import { CITIZEN_CARD_TYPE, LAB_RESULT, vocabFile } from '../lib/credential'
-import { listen, MONGODB_URI, newDbName } from './helpers'
+import { freePort, listen, MONGODB_URI, newDbName } from './helpers'
 
 type Json = Record<string, any>
 
@@ -39,15 +38,6 @@ const V2 = 'https://www.w3.org/ns/credentials/v2'
 const V2_FILE = path.join(VERIFIER, 'config/contexts/credentials-v2.jsonld')
 const sha256 = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex')
 const seconds = (date: Date) => date.toISOString().replace(/\.\d+/, '')
-
-async function freePort(): Promise<number> {
-  return new Promise((resolve) => {
-    const server = createServer().listen(0, '127.0.0.1', () => {
-      const { port } = server.address() as { port: number }
-      server.close(() => resolve(port))
-    })
-  })
-}
 
 async function startRegistry(config?: Json): Promise<{ url: string; child: ChildProcess }> {
   const port = await freePort()

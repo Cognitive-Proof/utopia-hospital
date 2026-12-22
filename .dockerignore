@@ -1,7 +1,10 @@
 node_modules
 .next
 data
+tests
 .git
 .env
+.env.*
+*.pem
 *.log
-tsconfig.tsbuildinfo
+*.tsbuildinfo

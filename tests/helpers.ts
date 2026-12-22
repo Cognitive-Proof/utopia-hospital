@@ -16,6 +16,12 @@ export const MONGODB_URI = process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27103
 export const ADMIN_TOKEN = 'test-admin-token-0123456789'
 export const newDbName = (label: string) => `hospital-test-${label}-${process.pid}-${Date.now()}`
 
+export async function freePort(): Promise<number> {
+  const server = await listen(express())
+  await server.close()
+  return server.port
+}
+
 export async function listen(app: express.Express, port = 0) {
   const server = app.listen(port, '127.0.0.1')
   await new Promise((resolve, reject) => server.once('listening', resolve).once('error', reject))
@@ -30,7 +36,7 @@ export async function listen(app: express.Express, port = 0) {
 
 type Options = { dbName: string; port?: number; verifier?: Verifier; openWallet?: OpenWallet; config?: Partial<Config>; env?: Record<string, string> }
 
-/** The hospital as server.ts puts it together, without the pages. The login is always the fake one. */
+/** The hospital as server.ts puts it together, without the pages. The login is the fake one, unless env.FAKES says no. */
 export async function startHospital(options: Options) {
   const mongo = await new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 3000 }).connect()
   // The app needs its address before it exists, so the port is taken first
@@ -76,7 +82,7 @@ export function newBrowser(origin: string) {
     for (const line of response.headers.getSetCookie()) {
       const [pair] = line.split(';')
       const at = pair!.indexOf('=')
-      if (/max-age=0/i.test(line)) cookies.delete(pair!.slice(0, at))
+      if (/max-age=0|expires=thu, 01 jan 1970/i.test(line)) cookies.delete(pair!.slice(0, at))
       else cookies.set(pair!.slice(0, at), pair!.slice(at + 1))
     }
     return response

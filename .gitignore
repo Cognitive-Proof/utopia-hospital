@@ -2,8 +2,10 @@ node_modules
 .next
 next-env.d.ts
 *.tsbuildinfo
-# The issuer's keys and DIDComm records (Askar)
+# The development issuer key
 data/
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
 .DS_Store
