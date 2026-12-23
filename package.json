@@ -1,6 +1,7 @@
 {
   "name": "utopia-hospital",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "private": true,
   "description": "Utopia Hospital: signs patients in with Utopia ID, finds that they are human, and issues the result as a W3C credential over DIDComm v2",
   "type": "module",
