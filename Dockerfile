@@ -1,13 +1,10 @@
 # syntax=docker/dockerfile:1
 # Utopia Hospital: Express (the API, sign-in and DIDComm) in front of Next.js.
-#
-# The DIDComm kit is a private package on GitHub Packages: NODE_AUTH_TOKEN is a GitHub token with read:packages.
-#   docker build --secret id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN -t utopia-hospital .
 FROM node:22-bookworm-slim AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
-COPY package.json package-lock.json .npmrc ./
-RUN --mount=type=secret,id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN npm ci
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
 RUN npx next build && npm prune --omit=dev
 
