@@ -17,8 +17,7 @@ ranges. The hospital measures nothing, asks no health questions and keeps no hea
 
 ## Run it
 
-Needs Node 22 and Docker for MongoDB. `NODE_AUTH_TOKEN` must hold a GitHub token (classic) with `read:packages` when you run `npm install`: the DIDComm kit is a
-private package on GitHub Packages ([.npmrc](.npmrc)).
+Needs Node 22 and Docker for MongoDB.
 
 ```bash
 npm install
@@ -57,7 +56,7 @@ not authorized.
 The kit is a private package, so the build needs the token, as a secret that stays out of the image:
 
 ```bash
-docker build --secret id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN -t utopia-hospital .
+docker build -t utopia-hospital .
 ```
 
 The container listens on 8080. It keeps everything in MongoDB, uses no transactions, change streams or `$lookup`

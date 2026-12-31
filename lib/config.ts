@@ -2,6 +2,8 @@
 // fakes cannot be turned on; see assertFakesAllowed for the three things that keep them out.
 import { readFileSync } from 'node:fs'
 
+import type { PublishedKey } from '@cognitiveproof/didcomm-kit'
+
 export type Fake = 'login' | 'verifier' | 'wallet'
 const FAKE_NAMES: Fake[] = ['login', 'verifier', 'wallet']
 
@@ -18,6 +20,8 @@ export type Config = {
   /** The P-256 issuer key and its certificates, PEM. Without a key, development makes one and keeps it in data/. */
   issuerKeyPem?: string
   issuerCertsPem?: string
+  /** Every key the hospital has had, and the next one: the DID document lists them all. */
+  publishedKeys?: PublishedKey[]
   /** The issuer's DID when it isn't the did:web of publicUrl (a local run that speaks for the published hospital). */
   issuerDid?: string
   resultDelaySeconds: number
@@ -90,6 +94,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     verifierUrl: origin(setting('VERIFIER_URL', 'http://localhost:4105')),
     issuerKeyPem,
     issuerCertsPem: pem('ISSUER_CERTS'),
+    publishedKeys: env.PUBLISHED_KEYS ? JSON.parse(env.PUBLISHED_KEYS).keys : undefined,
     issuerDid,
     resultDelaySeconds: delay,
     fakes,
